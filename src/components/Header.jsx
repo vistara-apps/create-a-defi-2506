@@ -1,6 +1,6 @@
-import { Wallet, TrendingUp } from 'lucide-react';
+import { Wallet, TrendingUp, RefreshCw } from 'lucide-react';
 
-function Header() {
+function Header({ onRefresh }) {
   return (
     <header 
       className="border-b opacity-0 animate-fade-in"
@@ -31,16 +31,28 @@ function Header() {
             </div>
           </div>
           
-          <button 
-            className="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
-            style={{ 
-              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-              color: 'white'
-            }}
-          >
-            <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span className="font-mono">0x742d...3a9f</span>
-          </button>
+          <div className="flex items-center gap-4">
+            <button 
+              onClick={onRefresh}
+              className="p-2 rounded-lg transition-all flex items-center justify-center"
+              style={{ 
+                backgroundColor: 'var(--bg-secondary)',
+                color: 'var(--text-primary)'
+              }}
+            >
+              <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+            <button 
+              className="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
+              style={{ 
+                background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
+                color: 'white'
+              }}
+            >
+              <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="font-mono">0x742d...3a9f</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>
