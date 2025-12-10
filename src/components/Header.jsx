@@ -32,10 +32,10 @@ function Header({ onRefresh }) {
           </div>
           
           <div className="flex items-center gap-4">
-            <button 
-              onClick={onRefresh}
+            <button
+              onClick={() => window.location.reload()}
               className="p-2 rounded-lg transition-all flex items-center justify-center"
-              style={{ 
+              style={{
                 backgroundColor: 'var(--bg-secondary)',
                 color: 'var(--text-primary)'
               }}
